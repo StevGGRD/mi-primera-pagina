@@ -1,0 +1,25 @@
+name: Notificacion CI a ntfy
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout del codigo
+      uses: actions/checkout@v4
+
+    - name: Configurar Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 18
+
+    - name: Ejecutar Hola Mundo
+      run: node index.js
+
+    - name: Enviar alerta a ntfy.sh
+      run: |
+        curl -d "¡Despliegue exitoso en la rama main! El script index.js se ejecuto correctamente." ntfy.sh/devops-itla
